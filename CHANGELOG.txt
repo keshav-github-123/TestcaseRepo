@@ -1,0 +1,42 @@
+CHANGELOG - Test Automation Framework
+=====================================
+
+[2026-05-17 12:53:00]
+-------------------
+Test Case: Coverage Amount Validation - Quote Revision
+
+**What was added:**
+1. Created BDD framework structure using Python + Behave + Selenium + POM
+2. Feature file: features/quote_revision.feature
+   - Gherkin scenario for coverage amount validation test
+3. Step definitions: features/steps/quote_revision_steps.py
+   - All step implementations for quote revision scenario
+   - Assertions for validation status
+4. Page objects:
+   - pages/base_page.py: Base page class with common Selenium operations
+   - pages/quote_revision_page.py: Quote revision page specific methods
+5. Locators: locators/quote_revision_locators.py
+   - Centralized element locators for coverage amount field and validation indicators
+6. Environment setup: features/environment.py
+   - Behave hooks for browser setup/teardown
+7. Dependencies: requirements.txt
+   - behave, selenium, webdriver-manager
+8. Documentation: README.md
+   - Framework architecture and usage guidelines
+
+**Why it was necessary:**
+- No existing test automation framework was present in the repository
+- Repository only contained hello_world.py
+- Created complete framework following BDD best practices with POM pattern
+- Established standard structure for future test case additions
+- Separated concerns: features (what) → steps (verification) → pages (interaction) → locators (elements)
+
+**Test case reference:**
+Quote Revision - Coverage Amount Field Validation
+Test Steps: Navigate to quote revision → Locate coverage field → Clear existing value → Enter valid amount ($10K-$1M) → Trigger validation → Verify success status
+
+**Notes:**
+- Framework is ready for execution after installing dependencies
+- Locators need to be updated with actual element identifiers from the application
+- Base URL needs configuration for the quote revision page
+- Framework supports easy extension for additional test cases
