@@ -1,0 +1,51 @@
+=============================================================================
+CHANGELOG - Test Automation Framework
+=============================================================================
+
+[2026-05-17 16:45:00]
+Test Case: Quote Accept and Reject - Verify button presence and functionality
+Action: FRAMEWORK INITIALIZATION
+
+What was added:
+- Created complete Python Behave BDD framework structure from scratch
+- Added feature file: features/quote_management.feature
+  * Scenario for verifying Accept/Reject buttons on quote review page
+- Added step definitions: features/steps/quote_steps.py
+  * Login step implementation
+  * Quote navigation steps
+  * Quote detail verification steps
+  * Button visibility and state verification steps
+- Added page objects:
+  * pages/base_page.py - Base page with common Selenium interactions
+  * pages/login_page.py - Login functionality
+  * pages/quote_page.py - Quote management functionality
+- Added centralized locators:
+  * locators/login_locators.py - Login page selectors
+  * locators/quote_locators.py - Quote page selectors
+- Added framework configuration:
+  * features/environment.py - Behave hooks for browser setup/teardown
+  * config/behave.ini - Behave configuration
+  * requirements.txt - Python dependencies (behave, selenium)
+- Added documentation: README.md with framework structure and usage
+
+Why it was necessary:
+- Repository was empty (only hello_world.py existed)
+- No existing test automation framework was present
+- Test case requires BDD approach with feature files, steps, and page objects
+- Following industry best practices for test automation:
+  * Page Object Model for maintainability
+  * Centralized locators for easy updates
+  * Separation of concerns (test logic, UI interactions, assertions)
+  * Reusable components
+
+Timestamp: 2026-05-17 16:45:00
+
+Test case reference: Quote Accept and Reject functionality verification
+- Login to customer portal
+- Navigate to quotes section
+- Select active quote with Pending/Active status
+- Verify quote details display (coverage, premium, terms)
+- Verify Accept button presence, visibility, and enabled state
+- Verify Reject button presence, visibility, and enabled state
+
+=============================================================================
