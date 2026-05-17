@@ -1,0 +1,98 @@
+================================================================================
+                          TEST AUTOMATION CHANGELOG
+================================================================================
+
+[2026-05-17 12:16:00] - INITIAL FRAMEWORK SETUP
+--------------------------------------------------------------------------------
+Test Case: Quote Revision Request Test Case
+
+WHAT WAS ADDED:
+1. Framework Structure
+   - Created BDD test automation framework using Behave (Python)
+   - Established standard directory structure:
+     * features/ - Gherkin feature files
+     * features/steps/ - Step definitions
+     * pages/ - Page Object Model classes
+     * utils/ - Configuration and utilities
+
+2. Documentation
+   - README.md: Framework documentation with architecture principles
+   - requirements.txt: Python dependencies (behave, selenium, pytest, webdriver-manager)
+
+3. Feature File
+   - features/quote_revision.feature
+   - Gherkin scenario for quote revision workflow with 8 test steps
+   - Tagged with @smoke and @quote_revision for test organization
+
+4. Page Object Classes
+   - pages/login_page.py
+     * LoginPage class with locators and methods for login functionality
+     * Methods: enter_username(), enter_password(), click_login_button(), login()
+     * Locators: USERNAME_INPUT, PASSWORD_INPUT, LOGIN_BUTTON, ERROR_MESSAGE
+
+   - pages/dashboard_page.py
+     * DashboardPage class for customer dashboard interactions
+     * Methods: is_dashboard_loaded(), navigate_to_quote_revision()
+     * Locators: DASHBOARD_HEADER, QUOTE_REVISION_LINK, QUOTE_REVISION_SECTION
+
+   - pages/quote_revision_page.py
+     * QuoteRevisionPage class for quote revision functionality
+     * Methods: wait_for_page_load(), is_coverage_amount_displayed(),
+               is_deductible_displayed(), is_policy_term_displayed(),
+               is_personal_info_displayed(), modify_coverage_amount(),
+               click_submit_revision_button(), is_loading_indicator_displayed()
+     * Locators: PAGE_TITLE, COVERAGE_AMOUNT, DEDUCTIBLE, POLICY_TERM,
+                PERSONAL_INFO, COVERAGE_AMOUNT_INPUT, SUBMIT_BUTTON, LOADING_INDICATOR
+
+5. Step Definitions
+   - features/steps/quote_revision_steps.py
+   - Implemented 8 step definitions matching the test scenario:
+     * Login with valid credentials
+     * Navigate to dashboard
+     * Click quote revision section
+     * Wait for page load
+     * Verify quote details (coverage, deductibles, terms, personal info)
+     * Modify criteria field
+     * Submit revision request
+     * Verify loading indicator
+
+6. Configuration
+   - utils/config.py
+     * Config class with browser settings, URLs, and test credentials
+     * Centralized test data management
+
+7. Environment Setup
+   - features/environment.py
+     * Behave hooks for WebDriver setup and teardown
+     * Browser initialization with ChromeDriver
+     * Implicit wait configuration
+
+8. Package Initialization
+   - __init__.py files for pages/, utils/, and features/steps/ packages
+
+WHY IT WAS NECESSARY:
+- This is a new repository with no existing test automation framework
+- No reusable components existed for the quote revision test case
+- Complete framework setup required to establish proper architecture
+- Page Object Model pattern ensures maintainability and reusability
+- Separation of concerns (feature/steps/pages) follows BDD best practices
+- Centralized configuration allows easy test data management
+
+TEST CASE REFERENCE:
+- Test Case: Quote Revision Request
+- Steps: 8 test steps covering login, navigation, verification, modification, and submission
+- Scope: Customer portal quote revision functionality
+
+EXECUTION READINESS:
+- Framework can be executed with: behave
+- Specific feature: behave features/quote_revision.feature
+- Tagged execution: behave --tags=@smoke
+- Dependencies must be installed: pip install -r requirements.txt
+
+NOTES:
+- All locators are placeholders and need to be updated with actual selectors
+- Config URLs and credentials need to be updated for target environment
+- Framework follows industry-standard BDD pattern with Behave
+- No existing code was modified (repository was empty except hello_world.py)
+
+================================================================================
