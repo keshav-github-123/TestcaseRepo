@@ -68,3 +68,39 @@ class QuotePage(BasePage):
         accept_text = self.get_accept_button_text()
         reject_text = self.get_reject_button_text()
         return "Accept" in accept_text and "Reject" in reject_text
+
+    def navigate_to_quote_revision_page(self):
+        """Navigate to quote revision page"""
+        self.navigate_to_quotes_section()
+        self.select_active_quote("Active")
+        self.click_element(self.locators.QUOTE_REVISION_LINK)
+
+    def is_coverage_amount_field_visible(self):
+        """Check if coverage amount field is visible"""
+        return self.is_element_visible(self.locators.COVERAGE_AMOUNT_FIELD)
+
+    def clear_coverage_amount_field(self):
+        """Clear coverage amount field"""
+        element = self.find_element(self.locators.COVERAGE_AMOUNT_FIELD)
+        element.clear()
+
+    def enter_coverage_amount(self, amount):
+        """Enter coverage amount value"""
+        self.enter_text(self.locators.COVERAGE_AMOUNT_FIELD, amount)
+
+    def trigger_field_blur(self):
+        """Trigger blur event on coverage field to activate validation"""
+        self.driver.execute_script(
+            f"document.evaluate(\"{self.locators.COVERAGE_AMOUNT_FIELD}\", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.blur();"
+        )
+
+    def is_validation_message_displayed(self):
+        """Check if validation message is displayed"""
+        return self.is_element_visible(self.locators.VALIDATION_MESSAGE, timeout=5)
+
+    def is_validation_successful(self):
+        """Check if validation shows success status"""
+        try:
+            return self.is_element_visible(self.locators.VALIDATION_SUCCESS, timeout=5)
+        except:
+            return not self.is_element_visible(self.locators.VALIDATION_ERROR, timeout=2)

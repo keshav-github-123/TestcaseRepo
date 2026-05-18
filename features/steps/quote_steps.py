@@ -65,3 +65,46 @@ def step_verify_buttons_enabled(context, button1, button2):
     """Verify both buttons are enabled"""
     assert context.quote_page.is_accept_button_enabled(), "Accept button not enabled"
     assert context.quote_page.is_reject_button_enabled(), "Reject button not enabled"
+
+
+@when('I navigate to the quote revision page with an existing active quote')
+def step_navigate_to_quote_revision(context):
+    """Navigate to quote revision page"""
+    context.quote_page = QuotePage(context.driver)
+    context.quote_page.navigate_to_quote_revision_page()
+
+
+@when('I locate the coverage amount field')
+def step_locate_coverage_field(context):
+    """Locate coverage amount field"""
+    assert context.quote_page.is_coverage_amount_field_visible(), "Coverage amount field not found"
+
+
+@when('I clear the existing coverage amount value')
+def step_clear_coverage_amount(context):
+    """Clear coverage amount field"""
+    context.quote_page.clear_coverage_amount_field()
+
+
+@when('I enter a valid coverage amount "{amount}"')
+def step_enter_coverage_amount(context, amount):
+    """Enter coverage amount value"""
+    context.quote_page.enter_coverage_amount(amount)
+
+
+@when('I move focus away from the coverage amount field')
+def step_move_focus_away(context):
+    """Move focus from coverage field to trigger validation"""
+    context.quote_page.trigger_field_blur()
+
+
+@then('I should see the real-time validation status display')
+def step_verify_validation_display(context):
+    """Verify validation status is displayed"""
+    assert context.quote_page.is_validation_message_displayed(), "Validation message not displayed"
+
+
+@then('the coverage amount field should accept the valid value')
+def step_verify_valid_value_accepted(context):
+    """Verify valid value is accepted"""
+    assert context.quote_page.is_validation_successful(), "Coverage amount validation failed"

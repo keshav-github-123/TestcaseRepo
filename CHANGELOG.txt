@@ -2,6 +2,60 @@
 CHANGELOG - Test Automation Framework
 =============================================================================
 
+[2026-05-18 15:50:00]
+Test Case: Coverage Amount Field Validation - Quote Revision Page
+Action: ADDED NEW TEST SCENARIO
+
+What was added:
+- Added new scenario in features/quote_management.feature:
+  * "Verify coverage amount field validation on quote revision page"
+  * Tests real-time validation on coverage amount input field
+  * Validates coverage amount range ($10,000 - $1,000,000)
+- Added step definitions in features/steps/quote_steps.py:
+  * step_navigate_to_quote_revision() - Navigate to revision page
+  * step_locate_coverage_field() - Locate coverage amount field
+  * step_clear_coverage_amount() - Clear existing value
+  * step_enter_coverage_amount() - Enter coverage amount
+  * step_move_focus_away() - Trigger field blur for validation
+  * step_verify_validation_display() - Verify validation message appears
+  * step_verify_valid_value_accepted() - Verify successful validation
+- Added methods to pages/quote_page.py:
+  * navigate_to_quote_revision_page() - Navigate to revision page
+  * is_coverage_amount_field_visible() - Check field visibility
+  * clear_coverage_amount_field() - Clear field value
+  * enter_coverage_amount() - Enter coverage amount value
+  * trigger_field_blur() - Trigger validation via blur event
+  * is_validation_message_displayed() - Check validation display
+  * is_validation_successful() - Verify validation success state
+- Added locators in locators/quote_locators.py:
+  * QUOTE_REVISION_LINK - Link to quote revision page
+  * COVERAGE_AMOUNT_FIELD - Input field for coverage amount
+  * VALIDATION_MESSAGE - Validation message container
+  * VALIDATION_SUCCESS - Success validation indicator
+  * VALIDATION_ERROR - Error validation indicator
+
+Why it was necessary:
+- New test case requires coverage amount field interaction on revision page
+- Existing framework had display verification but no input field manipulation
+- Real-time validation testing requires blur event triggering
+- Validation status checking requires new success/error locators
+- Framework structure followed: feature → steps → page methods → locators
+- Reused existing methods: login, navigation, find_element, enter_text
+- No duplication: leveraged BasePage methods for common operations
+
+Timestamp: 2026-05-18 15:50:00
+
+Test case reference: Coverage Amount Field Validation
+Test Steps:
+- Navigate to the quote revision page with an existing active quote
+- Locate the coverage amount field
+- Clear the existing coverage amount value
+- Enter a valid coverage amount between $10,000 and $1,000,000
+- Move focus away from the field to trigger validation
+- Observe the real-time validation status display
+
+=============================================================================
+
 [2026-05-17 16:45:00]
 Test Case: Quote Accept and Reject - Verify button presence and functionality
 Action: FRAMEWORK INITIALIZATION

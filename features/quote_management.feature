@@ -15,3 +15,12 @@ Feature: Quote Accept and Reject
     And I should see the "Reject" button
     And both "Accept" and "Reject" buttons should be clearly labeled and visible
     And both "Accept" and "Reject" buttons should be enabled and clickable
+
+  Scenario: Verify coverage amount field validation on quote revision page
+    When I navigate to the quote revision page with an existing active quote
+    And I locate the coverage amount field
+    And I clear the existing coverage amount value
+    And I enter a valid coverage amount "50000"
+    And I move focus away from the coverage amount field
+    Then I should see the real-time validation status display
+    And the coverage amount field should accept the valid value
