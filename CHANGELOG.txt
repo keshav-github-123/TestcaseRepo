@@ -2,6 +2,67 @@
 CHANGELOG - Test Automation Framework
 =============================================================================
 
+[2026-05-18 16:30:00]
+Test Case: Coverage Amount Field Validation with Real-Time Feedback
+Action: EXTENDED EXISTING FRAMEWORK
+
+What was added:
+- Updated feature file: features/quote_management.feature
+  * New scenario: "Validate coverage amount field with real-time feedback"
+  * Tests coverage amount field clearing, data entry, blur event, and validation feedback
+
+- Extended locators: locators/quote_locators.py
+  * VALIDATION_STATUS_MESSAGE - Validation feedback message container
+  * VALIDATION_SUCCESS_INDICATOR - Success validation indicator (green checkmark, success class)
+  * VALIDATION_ERROR_INDICATOR - Error validation indicator (error message, invalid class)
+
+- Extended page object: pages/quote_page.py
+  * is_coverage_amount_field_visible() - Verify coverage amount input field visibility
+  * clear_coverage_amount_field() - Clear existing value in coverage amount field
+  * enter_coverage_amount(amount) - Enter new coverage amount value
+  * trigger_blur_on_coverage_amount() - Move focus away using TAB key to trigger validation
+  * is_validation_status_displayed() - Check if validation message is displayed
+  * is_validation_success_displayed() - Check if validation success indicator appears
+  * get_validation_message() - Retrieve validation message text for assertions
+
+- Extended step definitions: features/steps/quote_steps.py
+  * step_verify_coverage_amount_field - Verify coverage amount field is visible
+  * step_clear_coverage_amount - Clear existing coverage amount value
+  * step_enter_coverage_amount - Enter valid coverage amount (10,000-1,000,000 range)
+  * step_trigger_blur_coverage_amount - Move focus away to trigger validation
+  * step_verify_validation_status - Verify real-time validation status display
+
+Why it was necessary:
+- New test case requires real-time validation testing for coverage amount field
+- Existing modify_coverage_amount() method combines clear and enter in one action
+- New scenario requires granular control: clear, enter, blur as separate steps
+- Validation feedback testing was not present in existing framework
+- Real-time validation requires blur event triggering (focus change) to activate
+- Reused existing quote revision navigation and page load steps
+- No duplication: new methods serve specific validation testing purposes
+
+**Why existing code couldn't be reused:**
+- modify_coverage_amount() method performs clear+enter but doesn't trigger blur
+- No existing methods for validation status verification
+- No locators for validation feedback elements
+- Validation testing is a new requirement not covered by existing revision submission flow
+
+Timestamp: 2026-05-18 16:30:00
+
+Test case reference: Coverage Amount Field Validation - Real-time feedback testing
+Test Steps Implemented:
+1. Login to customer portal (REUSED existing step)
+2. Navigate to quotes section (REUSED existing step)
+3. Navigate to quote revision section (REUSED existing step)
+4. Wait for page load (REUSED existing step)
+5. Verify coverage amount field visibility (NEW step)
+6. Clear existing coverage amount value (NEW step)
+7. Enter valid coverage amount between $10,000-$1,000,000 (NEW step)
+8. Move focus away to trigger validation (NEW step)
+9. Verify real-time validation status display (NEW step)
+
+=============================================================================
+
 [2026-05-18 15:59:00]
 Test Case: Quote Revision Request - Submit quote revision with modified criteria
 Action: EXTENDED EXISTING FRAMEWORK

@@ -41,3 +41,8 @@ class QuoteLocators:
     LOADING_INDICATOR = "//div[contains(@class, 'loading') or contains(@class, 'processing-indicator') or @id='loading-spinner']"
     SUCCESS_MESSAGE = "//div[contains(@class, 'success-message') or contains(text(), 'successfully submitted')]"
     REVISION_REQUEST_CONFIRMATION = "//div[contains(@class, 'confirmation') or contains(text(), 'revision request')]"
+
+    # Validation feedback locators
+    VALIDATION_STATUS_MESSAGE = "//div[contains(@class, 'validation-message') or contains(@class, 'validation-feedback') or @id='validation-status']"
+    VALIDATION_SUCCESS_INDICATOR = "//div[contains(@class, 'validation-success') or contains(@class, 'valid-input') or contains(@class, 'success')]"
+    VALIDATION_ERROR_INDICATOR = "//div[contains(@class, 'validation-error') or contains(@class, 'error-message') or contains(@class, 'invalid')]"

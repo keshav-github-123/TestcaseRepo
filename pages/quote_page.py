@@ -112,3 +112,34 @@ class QuotePage(BasePage):
         """Check if revision request was submitted successfully"""
         return (self.is_element_visible(self.locators.SUCCESS_MESSAGE) or
                 self.is_element_visible(self.locators.REVISION_REQUEST_CONFIRMATION))
+
+    def is_coverage_amount_field_visible(self):
+        """Check if coverage amount input field is visible"""
+        return self.is_element_visible(self.locators.COVERAGE_AMOUNT_INPUT)
+
+    def clear_coverage_amount_field(self):
+        """Clear the coverage amount input field"""
+        element = self.find_element(self.locators.COVERAGE_AMOUNT_INPUT)
+        element.clear()
+
+    def enter_coverage_amount(self, amount):
+        """Enter coverage amount value into the input field"""
+        self.enter_text(self.locators.COVERAGE_AMOUNT_INPUT, amount)
+
+    def trigger_blur_on_coverage_amount(self):
+        """Move focus away from coverage amount field to trigger validation"""
+        from selenium.webdriver.common.keys import Keys
+        element = self.find_element(self.locators.COVERAGE_AMOUNT_INPUT)
+        element.send_keys(Keys.TAB)
+
+    def is_validation_status_displayed(self):
+        """Check if validation status message is displayed"""
+        return self.is_element_visible(self.locators.VALIDATION_STATUS_MESSAGE, timeout=5)
+
+    def is_validation_success_displayed(self):
+        """Check if validation success indicator is displayed"""
+        return self.is_element_visible(self.locators.VALIDATION_SUCCESS_INDICATOR, timeout=5)
+
+    def get_validation_message(self):
+        """Get validation status message text"""
+        return self.get_element_text(self.locators.VALIDATION_STATUS_MESSAGE)

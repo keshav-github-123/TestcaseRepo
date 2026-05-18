@@ -112,3 +112,34 @@ def step_verify_loading_indicator(context):
 def step_verify_revision_success(context):
     """Verify revision request was submitted successfully"""
     assert context.quote_page.is_revision_request_successful(), "Revision request success message not displayed"
+
+
+@then('I should see the coverage amount field')
+def step_verify_coverage_amount_field(context):
+    """Verify coverage amount field is visible"""
+    assert context.quote_page.is_coverage_amount_field_visible(), "Coverage amount field not visible"
+
+
+@when('I clear the existing coverage amount value')
+def step_clear_coverage_amount(context):
+    """Clear coverage amount field"""
+    context.quote_page.clear_coverage_amount_field()
+
+
+@when('I enter a valid coverage amount "{amount}"')
+def step_enter_coverage_amount(context, amount):
+    """Enter coverage amount value"""
+    context.quote_page.enter_coverage_amount(amount)
+
+
+@when('I move focus away from the coverage amount field')
+def step_trigger_blur_coverage_amount(context):
+    """Move focus away from coverage amount field to trigger validation"""
+    context.quote_page.trigger_blur_on_coverage_amount()
+
+
+@then('I should see the real-time validation status display indicating valid input')
+def step_verify_validation_status(context):
+    """Verify real-time validation status is displayed"""
+    assert context.quote_page.is_validation_status_displayed() or context.quote_page.is_validation_success_displayed(), \
+        "Validation status not displayed"

@@ -25,3 +25,13 @@ Feature: Quote Accept and Reject
     And I click the "Submit Revision Request" button
     Then the system should process the request and display loading indicator
     And I should see the revision request submitted successfully
+
+  Scenario: Validate coverage amount field with real-time feedback
+    When I navigate to the quotes section from the customer dashboard
+    And I locate and click on the quote revision section
+    And I wait for the page to load completely
+    Then I should see the coverage amount field
+    When I clear the existing coverage amount value
+    And I enter a valid coverage amount "250000"
+    And I move focus away from the coverage amount field
+    Then I should see the real-time validation status display indicating valid input
