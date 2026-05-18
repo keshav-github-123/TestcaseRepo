@@ -15,3 +15,13 @@ Feature: Quote Accept and Reject
     And I should see the "Reject" button
     And both "Accept" and "Reject" buttons should be clearly labeled and visible
     And both "Accept" and "Reject" buttons should be enabled and clickable
+
+  Scenario: Submit quote revision request with modified criteria
+    When I navigate to the quotes section from the customer dashboard
+    And I locate and click on the quote revision section
+    And I wait for the page to load completely
+    Then I should see the current quote details including coverage amounts, deductibles, policy terms, and personal information
+    When I modify the coverage amount field with valid data "500000"
+    And I click the "Submit Revision Request" button
+    Then the system should process the request and display loading indicator
+    And I should see the revision request submitted successfully
