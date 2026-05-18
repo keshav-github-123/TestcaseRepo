@@ -2,6 +2,76 @@
 CHANGELOG - Test Automation Framework
 =============================================================================
 
+[2026-05-18 14:45:00]
+Test Case: Quote Revision - Submit quote revision request with modified criteria
+User Story: 194073
+Test Case ID: TC_001
+Action: ADDED NEW TEST SCENARIO
+
+What was added:
+1. Feature file update: features/quote_management.feature
+   * Added new scenario: "Submit quote revision request with modified criteria"
+   * Scenario covers: navigation to revision section, page load verification, quote details verification, criteria modification, and submission
+
+2. Step definitions added: features/steps/quote_steps.py
+   * @when('I locate and click on the quote revision section') - Navigate to revision section
+   * @when('I wait for the page to load completely') - Wait for page load
+   * @then('I should see the current quote details including coverage amounts, deductibles, policy terms, and personal information') - Verify comprehensive quote details
+   * @when('I modify at least one criteria field with valid data') - Modify coverage criteria
+   * @when('I click the "{button_name}" button') - Generic button click for Submit Revision Request
+   * @then('I should see the system processes the request and displays loading indicator') - Verify loading indicator
+
+3. Locators added: locators/quote_locators.py
+   * QUOTE_REVISION_SECTION - Locator for quote revision section link/button
+   * PAGE_LOADER - Locator for page loading spinner
+   * DEDUCTIBLE_FIELD - Locator for deductible display field
+   * POLICY_TERMS_SECTION - Locator for policy terms section
+   * PERSONAL_INFO_SECTION - Locator for personal information section
+   * COVERAGE_AMOUNT_INPUT - Locator for coverage amount input field
+   * DEDUCTIBLE_INPUT - Locator for deductible input/select field
+   * SUBMIT_REVISION_BUTTON - Locator for submit revision button
+   * LOADING_INDICATOR - Locator for processing/loading indicator
+
+4. Page object methods added: pages/quote_page.py
+   * click_quote_revision_section() - Click on quote revision section
+   * wait_for_page_load() - Wait for page to load completely
+   * is_deductible_visible() - Check deductible field visibility
+   * is_policy_terms_visible() - Check policy terms section visibility
+   * is_personal_information_visible() - Check personal info section visibility
+   * modify_coverage_criteria(coverage_value) - Modify coverage amount field
+   * click_submit_revision_button() - Click submit revision button
+   * is_loading_indicator_visible() - Verify loading indicator is displayed
+
+5. Base page method added: pages/base_page.py
+   * wait_for_element_invisible(locator, timeout) - Wait for element to become invisible
+
+Why it was necessary:
+- New test case requires quote revision functionality which didn't exist
+- Existing framework only had accept/reject quote functionality
+- Cannot reuse existing steps for revision-specific actions:
+  * Need to navigate to revision section (new navigation path)
+  * Need to verify additional quote details (deductibles, personal info)
+  * Need to interact with revision form inputs (coverage modification)
+  * Need to verify loading/processing state after submission
+- New locators required for revision UI elements not covered by existing locators
+- New page methods required to encapsulate revision-specific interactions
+- wait_for_element_invisible() method was missing from BasePage for page load verification
+
+Timestamp: 2026-05-18 14:45:00
+
+Test case reference: User Story 194073 - TC_001
+Test steps implemented:
+1. Login to customer portal with valid credentials (reused existing step)
+2. Navigate to customer dashboard (reused existing step)
+3. Locate and click on quote revision section (NEW)
+4. Wait for page to load completely (NEW)
+5. Verify current quote details including coverage, deductibles, policy terms, personal info (NEW)
+6. Modify at least one criteria field with valid data (NEW)
+7. Click Submit Revision Request button (NEW)
+8. Verify system processes request and displays loading indicator (NEW)
+
+=============================================================================
+
 [2026-05-17 16:45:00]
 Test Case: Quote Accept and Reject - Verify button presence and functionality
 Action: FRAMEWORK INITIALIZATION

@@ -65,3 +65,44 @@ def step_verify_buttons_enabled(context, button1, button2):
     """Verify both buttons are enabled"""
     assert context.quote_page.is_accept_button_enabled(), "Accept button not enabled"
     assert context.quote_page.is_reject_button_enabled(), "Reject button not enabled"
+
+
+@when('I locate and click on the quote revision section')
+def step_click_quote_revision_section(context):
+    """Navigate to quote revision section"""
+    context.quote_page = QuotePage(context.driver)
+    context.quote_page.click_quote_revision_section()
+
+
+@when('I wait for the page to load completely')
+def step_wait_for_page_load(context):
+    """Wait for page to load completely"""
+    context.quote_page.wait_for_page_load()
+
+
+@then('I should see the current quote details including coverage amounts, deductibles, policy terms, and personal information')
+def step_verify_complete_quote_details(context):
+    """Verify all quote details are displayed"""
+    assert context.quote_page.is_coverage_amount_visible(), "Coverage amount not visible"
+    assert context.quote_page.is_deductible_visible(), "Deductible not visible"
+    assert context.quote_page.is_policy_terms_visible(), "Policy terms not visible"
+    assert context.quote_page.is_personal_information_visible(), "Personal information not visible"
+
+
+@when('I modify at least one criteria field with valid data')
+def step_modify_criteria_field(context):
+    """Modify criteria field with valid data"""
+    context.quote_page.modify_coverage_criteria("250000")
+
+
+@when('I click the "{button_name}" button')
+def step_click_button(context, button_name):
+    """Click specified button"""
+    if button_name == "Submit Revision Request":
+        context.quote_page.click_submit_revision_button()
+
+
+@then('I should see the system processes the request and displays loading indicator')
+def step_verify_loading_indicator(context):
+    """Verify loading indicator is displayed"""
+    assert context.quote_page.is_loading_indicator_visible(), "Loading indicator not displayed"
