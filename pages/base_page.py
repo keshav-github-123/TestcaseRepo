@@ -53,3 +53,11 @@ class BasePage:
         """Get text from element"""
         element = self.find_element(locator)
         return element.text
+
+    def wait_for_element_to_disappear(self, locator, timeout=10):
+        """Wait for element to disappear from page"""
+        try:
+            wait = WebDriverWait(self.driver, timeout)
+            wait.until(EC.invisibility_of_element_located((By.XPATH, locator)))
+        except TimeoutException:
+            pass

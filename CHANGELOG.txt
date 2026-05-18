@@ -2,6 +2,80 @@
 CHANGELOG - Test Automation Framework
 =============================================================================
 
+[2026-05-18 15:59:00]
+Test Case: Quote Revision Request - Submit quote revision with modified criteria
+Action: EXTENDED EXISTING FRAMEWORK
+
+What was added:
+- Updated feature file: features/quote_management.feature
+  * New scenario: "Submit quote revision request with modified criteria"
+  * Covers complete quote revision workflow from navigation to submission
+
+- Extended locators: locators/quote_locators.py
+  * QUOTE_REVISION_SECTION - Link to access quote revision functionality
+  * PAGE_LOADING_INDICATOR - Loading spinner/indicator
+  * DEDUCTIBLES_FIELD - Deductibles display field (extended detail)
+  * POLICY_TERMS_FIELD - Policy terms display field (extended detail)
+  * PERSONAL_INFO_SECTION - Personal information section (extended detail)
+  * COVERAGE_AMOUNT_INPUT - Input field for modifying coverage amount
+  * DEDUCTIBLE_INPUT - Input field for deductible (future use)
+  * POLICY_TERM_DROPDOWN - Dropdown for policy term selection (future use)
+  * SUBMIT_REVISION_BUTTON - Button to submit revision request
+  * LOADING_INDICATOR - Processing/loading indicator during submission
+  * SUCCESS_MESSAGE - Success confirmation message
+  * REVISION_REQUEST_CONFIRMATION - Revision request confirmation message
+
+- Extended page object: pages/quote_page.py
+  * click_quote_revision_section() - Navigate to quote revision section
+  * wait_for_page_to_load() - Wait for page loading to complete
+  * is_deductibles_visible() - Verify deductibles field visibility
+  * is_policy_terms_visible() - Verify policy terms field visibility
+  * is_personal_info_visible() - Verify personal info section visibility
+  * is_complete_quote_details_displayed() - Verify all extended quote details
+  * modify_coverage_amount(amount) - Modify coverage amount input field
+  * click_submit_revision_button() - Submit revision request
+  * is_loading_indicator_visible() - Check if loading indicator appears
+  * is_revision_request_successful() - Verify successful submission
+
+- Extended base page: pages/base_page.py
+  * wait_for_element_to_disappear(locator, timeout) - Wait for element to disappear
+  * Required for waiting for loading indicators to complete
+
+- Extended step definitions: features/steps/quote_steps.py
+  * step_click_quote_revision_section - Navigate to quote revision
+  * step_wait_for_page_load - Wait for page load completion
+  * step_verify_complete_quote_details - Verify all extended quote details
+  * step_modify_coverage_amount - Modify coverage amount field
+  * step_click_button - Generic button click for Submit Revision Request
+  * step_verify_loading_indicator - Verify loading indicator appears
+  * step_verify_revision_success - Verify revision request success
+
+Why it was necessary:
+- New test case requires quote revision functionality not present in existing framework
+- Existing quote_page.py had view-only methods (verify Accept/Reject buttons)
+- New scenario requires interactive form filling and submission capabilities
+- Extended quote details (deductibles, policy terms, personal info) were not part of existing verification methods
+- Loading indicator verification was not implemented in base framework
+- Reused existing architecture (Page Object Model, centralized locators, step definitions)
+- Reused existing login and navigation steps from previous test case
+- No duplication of logic - all new methods serve unique purposes
+
+Timestamp: 2026-05-18 15:59:00
+
+Test case reference: Quote Revision Request - Submit quote revision with modified criteria
+Test Steps Implemented:
+1. Login to customer portal with valid credentials (REUSED existing step)
+2. Navigate to customer dashboard (REUSED existing step)
+3. Locate and click on quote revision section (NEW step)
+4. Wait for page to load completely (NEW step)
+5. Verify current quote details including coverage, deductibles, policy terms, personal info (EXTENDED existing verification)
+6. Modify coverage amount field with valid data (NEW step)
+7. Click 'Submit Revision Request' button (NEW step)
+8. Verify system processes request and displays loading indicator (NEW step)
+9. Verify revision request submitted successfully (NEW step)
+
+=============================================================================
+
 [2026-05-17 16:45:00]
 Test Case: Quote Accept and Reject - Verify button presence and functionality
 Action: FRAMEWORK INITIALIZATION

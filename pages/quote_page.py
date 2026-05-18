@@ -68,3 +68,47 @@ class QuotePage(BasePage):
         accept_text = self.get_accept_button_text()
         reject_text = self.get_reject_button_text()
         return "Accept" in accept_text and "Reject" in reject_text
+
+    def click_quote_revision_section(self):
+        """Click on quote revision section link"""
+        self.click_element(self.locators.QUOTE_REVISION_SECTION)
+
+    def wait_for_page_to_load(self):
+        """Wait for page loading to complete"""
+        self.wait_for_element_to_disappear(self.locators.PAGE_LOADING_INDICATOR)
+
+    def is_deductibles_visible(self):
+        """Check if deductibles field is displayed"""
+        return self.is_element_visible(self.locators.DEDUCTIBLES_FIELD)
+
+    def is_policy_terms_visible(self):
+        """Check if policy terms field is displayed"""
+        return self.is_element_visible(self.locators.POLICY_TERMS_FIELD)
+
+    def is_personal_info_visible(self):
+        """Check if personal information section is displayed"""
+        return self.is_element_visible(self.locators.PERSONAL_INFO_SECTION)
+
+    def is_complete_quote_details_displayed(self):
+        """Verify all quote details including extended fields are displayed"""
+        return (self.is_coverage_amount_visible() and
+                self.is_deductibles_visible() and
+                self.is_policy_terms_visible() and
+                self.is_personal_info_visible())
+
+    def modify_coverage_amount(self, amount):
+        """Modify coverage amount field with new value"""
+        self.enter_text(self.locators.COVERAGE_AMOUNT_INPUT, amount)
+
+    def click_submit_revision_button(self):
+        """Click Submit Revision Request button"""
+        self.click_element(self.locators.SUBMIT_REVISION_BUTTON)
+
+    def is_loading_indicator_visible(self):
+        """Check if loading indicator is displayed"""
+        return self.is_element_visible(self.locators.LOADING_INDICATOR, timeout=5)
+
+    def is_revision_request_successful(self):
+        """Check if revision request was submitted successfully"""
+        return (self.is_element_visible(self.locators.SUCCESS_MESSAGE) or
+                self.is_element_visible(self.locators.REVISION_REQUEST_CONFIRMATION))
