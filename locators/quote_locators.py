@@ -21,3 +21,12 @@ class QuoteLocators:
     ACCEPT_BUTTON = "//button[contains(text(), 'Accept') or @id='accept-quote-btn']"
     REJECT_BUTTON = "//button[contains(text(), 'Reject') or @id='reject-quote-btn']"
     ACTION_BUTTONS_SECTION = "//div[contains(@class, 'action-buttons') or contains(@class, 'quote-actions')]"
+
+    # Quote Revision locators
+    QUOTE_REVISION_SECTION = "//a[contains(text(), 'Quote Revision') or contains(text(), 'Revise Quote') or @id='quote-revision-link']"
+    REVISION_PAGE_HEADER = "//h1[contains(text(), 'Quote Revision') or contains(text(), 'Revise Quote')] | //div[contains(@class, 'revision-header')]"
+    DEDUCTIBLE_AMOUNT = "//div[@class='deductible-amount'] | //span[contains(@class, 'deductible')] | //label[contains(text(), 'Deductible')]/.."
+    PERSONAL_INFORMATION_SECTION = "//div[contains(@class, 'personal-info')] | //section[@id='personal-information']"
+    COVERAGE_AMOUNT_INPUT = "//input[@id='coverage-amount' or @name='coverage-amount' or contains(@class, 'coverage-input')]"
+    SUBMIT_REVISION_BUTTON = "//button[contains(text(), 'Submit Revision') or contains(text(), 'Submit Request') or @id='submit-revision-btn']"
+    LOADING_INDICATOR = "//div[contains(@class, 'loading') or contains(@class, 'spinner')] | //span[contains(@class, 'loader')]"

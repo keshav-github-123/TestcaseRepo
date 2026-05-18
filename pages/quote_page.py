@@ -68,3 +68,31 @@ class QuotePage(BasePage):
         accept_text = self.get_accept_button_text()
         reject_text = self.get_reject_button_text()
         return "Accept" in accept_text and "Reject" in reject_text
+
+    def click_quote_revision_section(self):
+        """Click on quote revision section"""
+        self.click_element(self.locators.QUOTE_REVISION_SECTION)
+
+    def wait_for_revision_page_load(self, timeout=10):
+        """Wait for revision page to load completely"""
+        return self.is_element_visible(self.locators.REVISION_PAGE_HEADER, timeout)
+
+    def is_deductible_visible(self):
+        """Check if deductible is displayed"""
+        return self.is_element_visible(self.locators.DEDUCTIBLE_AMOUNT)
+
+    def is_personal_information_visible(self):
+        """Check if personal information is displayed"""
+        return self.is_element_visible(self.locators.PERSONAL_INFORMATION_SECTION)
+
+    def modify_coverage_amount(self, new_amount):
+        """Modify coverage amount field"""
+        self.enter_text(self.locators.COVERAGE_AMOUNT_INPUT, new_amount)
+
+    def click_submit_revision_button(self):
+        """Click Submit Revision Request button"""
+        self.click_element(self.locators.SUBMIT_REVISION_BUTTON)
+
+    def is_loading_indicator_visible(self, timeout=5):
+        """Check if loading indicator is displayed"""
+        return self.is_element_visible(self.locators.LOADING_INDICATOR, timeout)

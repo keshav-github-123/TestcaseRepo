@@ -2,6 +2,68 @@
 CHANGELOG - Test Automation Framework
 =============================================================================
 
+[2026-05-18 14:30:00]
+Test Case: Quote Revision - Submit quote revision request with modified criteria
+Action: ADDED NEW SCENARIO AND IMPLEMENTATION
+
+What was added:
+- Feature File Update: features/quote_management.feature
+  * Added new scenario: "Submit quote revision request with modified criteria"
+  * Scenario includes steps for navigating to quote revision section
+  * Verifies quote details (coverage, deductibles, policy terms, personal info)
+  * Tests modification of criteria fields and submission of revision request
+  * Validates loading indicator display after submission
+
+- Step Definitions: features/steps/quote_steps.py
+  * Added step: "I navigate to the customer dashboard" - Verifies user is logged in
+  * Added step: "I locate and click on the quote revision section" - Navigates to revision section
+  * Added step: "I wait for the page to load completely" - Waits for page load
+  * Added step: "I should verify the current quote details are displayed..." - Validates all quote details
+  * Added step: "I modify at least one criteria field with valid data" - Modifies coverage amount
+  * Added step: "I click the 'Submit Revision Request' button" - Submits revision
+  * Added step: "I should verify the system processes the request..." - Validates loading indicator
+
+- Page Object Methods: pages/quote_page.py
+  * Added method: click_quote_revision_section() - Clicks revision section link
+  * Added method: wait_for_revision_page_load() - Waits for revision page to load
+  * Added method: is_deductible_visible() - Checks deductible field visibility
+  * Added method: is_personal_information_visible() - Checks personal info section visibility
+  * Added method: modify_coverage_amount(new_amount) - Modifies coverage amount input field
+  * Added method: click_submit_revision_button() - Clicks submit revision button
+  * Added method: is_loading_indicator_visible() - Validates loading indicator display
+
+- Locators: locators/quote_locators.py
+  * Added QUOTE_REVISION_SECTION - Locator for quote revision section link
+  * Added REVISION_PAGE_HEADER - Locator for revision page header
+  * Added DEDUCTIBLE_AMOUNT - Locator for deductible field
+  * Added PERSONAL_INFORMATION_SECTION - Locator for personal info section
+  * Added COVERAGE_AMOUNT_INPUT - Locator for coverage amount input field
+  * Added SUBMIT_REVISION_BUTTON - Locator for submit revision button
+  * Added LOADING_INDICATOR - Locator for loading/spinner element
+
+Why it was necessary:
+- New test case requires quote revision functionality not covered by existing scenarios
+- Existing framework only covered quote accept/reject buttons verification
+- Quote revision requires additional UI elements: deductible field, personal info section, coverage input, revision submission
+- Need to validate form modification and submission workflow with loading states
+- Existing login and navigation steps were reusable, but revision-specific logic needed new implementation
+- Maintains separation of concerns: new steps in step definitions, new interactions in page objects, new selectors in locators
+
+Timestamp: 2026-05-18 14:30:00
+
+Test case reference: Quote Revision - Submit revision request
+Test Steps:
+- Login to the customer portal with valid credentials
+- Navigate to the customer dashboard
+- Locate and click on the quote revision section
+- Wait for the page to load completely
+- Verify current quote details (coverage amounts, deductibles, policy terms, personal information)
+- Modify at least one criteria field with valid data
+- Click 'Submit Revision Request' button
+- Verify system processes request and displays loading indicator
+
+=============================================================================
+
 [2026-05-17 16:45:00]
 Test Case: Quote Accept and Reject - Verify button presence and functionality
 Action: FRAMEWORK INITIALIZATION
